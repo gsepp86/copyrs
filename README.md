@@ -1,5 +1,7 @@
 ## CopyRs 2.3.0
 
+🇬🇧 [English version](README.en.md)
+
 ## Anteprima
 
 ![Interfaccia di CopyRS](docs/screenshots/interfaccia.png)
