@@ -7,8 +7,8 @@
 Interfaccia professionale per la copia di file leggero, gratuito e open source scritto in Rust: finestra compatta, coda di copia, verifica CRC32, pausa / salta / annulla, gestione dei file già presenti e integrazione con Esplora file.
 
 
-#Se vuoi sostenere il mio lavoro, premi il pulsante qui sotto per donare una somma a tua scelta. 
-#Ti ringrazio se lo farai! 😉
+# Se vuoi sostenere il mio lavoro, premi il pulsante qui sotto per donare una somma a tua scelta. 
+# Ti ringrazio se lo farai! 😉
 
 <a href="https://paypal.me/PeppeCP"><img src="https://img.shields.io/badge/Donate-PayPal-blue.svg?logo=paypal&style=for-the-badge" alt="Donate via PayPal" width="220"></a>
 
