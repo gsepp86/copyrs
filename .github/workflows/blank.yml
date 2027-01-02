@@ -1,6 +1,6 @@
 name: Build and Package
 
-on: [push]
+on: [push, workflow_dispatch]
 
 permissions:
   contents: write
@@ -23,45 +23,16 @@ jobs:
         with:
           name: CopyRS
           path: |
-            target/release/*.exe
-            installer/
+            target/release/copyrs.exe
+            target/release/deps/*.dll
 
-      - name: Create GitHub Release
+      - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v1
         with:
-          files: target/release/copyrs.exe
-          name: CopyRs v2.3.2
+          name: CopyRS v2.3.3
           body: |
-            ## CopyRs v2.3.2
-
-            Copiatore di file veloce per Windows, con interfaccia grafica, verifica
-            dei dati copiati e gestione degli errori.
-
-            ### Novità di questa versione
-
-            - **Controllo dello spazio su disco**: prima di copiare, l'app legge lo spazio
-              libero reale del volume di destinazione (API di Windows). Se non basta per
-              la coda, i file non vengono nemmeno aperti e restano con il motivo scritto.
-            - **Motivo degli errori**: ogni copia fallita riporta la causa, ad esempio
-              `Spazio insufficiente: richiesto X GB, disponibile Y GB`.
-            - **Pulsante Riprova**: nella barra laterale compare `Retry N file` quando
-              ci sono file falliti; un clic li rimette in coda e li ricopia.
-            - **Conteggio dei falliti**: la barra laterale mostra `Falliti: N` in rosso,
-              così vedi subito quanti file non sono stati copiati.
-            - **Riprova sempre disponibile**: il pulsante `Riprova N file` resta visibile
-              anche a copia terminata (utile dopo aver liberato spazio sulla chiavetta) e
-              ogni riga in errore ha il suo pulsante `Riprova`.
-
-            ### Caratteristiche principali
-
-            - Copia file e intere cartelle con coda e avanzamento in tempo reale
-            - Verifica dell'integrità dei file copiati (hash)
-            - Gestione dei conflitti: sovrascrivi, salta, solo più recenti, rinomina
-            - Pausa, salta file, annulla tutto e ripresa della copia
-            - Interfaccia nativa veloce e leggera
-
-            ### Note
-
-            Nessuna modifica incompatibile: aggiorna semplicemente il programma.
-            Scarica `copyrs.exe` qui sotto e avvialo.
+            Automated release of CopyRS v2.3.3.
+          files: target/release/copyrs.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
