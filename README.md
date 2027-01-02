@@ -1,4 +1,4 @@
-## CopyRs 2.3.0
+## CopyRs 2.3.3
 
 🇬🇧 [English version](README.en.md)
 
